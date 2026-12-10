@@ -1,0 +1,10 @@
+{# Inputs for one affected area. Expects `row`, a dict of values (may be empty). #}
+<label>Area name <input name="area_name" value="{{ row.area_name or '' }}"></label>
+<label>Area type <input name="area_type" value="{{ row.area_type or '' }}" placeholder="e.g. District"></label>
+<label>Location <input name="location_name" value="{{ row.location_name or '' }}"></label>
+<label>Country <input name="country" value="{{ row.country or '' }}"></label>
+<label>Latitude <input name="latitude" value="{{ row.latitude or '' }}" size="7"></label>
+<label>Longitude <input name="longitude" value="{{ row.longitude or '' }}" size="7"></label>
+<label>Flooded from <input name="flooded_from" type="date" value="{{ row.flooded_from or '' }}"></label>
+<label>Flooded until <input name="flooded_until" type="date" value="{{ row.flooded_until or '' }}"></label>
+<label>Severity <input name="severity" value="{{ row.severity or '' }}" placeholder="e.g. Severe"></label>

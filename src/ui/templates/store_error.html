@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Knowledge graph unavailable{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>The knowledge graph isn't available</h1>
+  <p>{{ message }}</p>
+  <p class="muted">Start Virtuoso, check that its SPARQL account is enabled with the SPARQL_SELECT and SPARQL_UPDATE
+    roles, then reload this page. The README explains the setup.</p>
+</section>
+{% endblock %}

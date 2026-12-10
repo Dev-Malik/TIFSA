@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Add report{% endblock %}
+{% macro options(items, selected, text) %}
+  <option value="">Choose</option>
+  {% for item in items %}
+  <option value="{{ item.id if item.id is defined else item.Id }}" {% if (item.id if item.id is defined else item.Id) | string == selected %}selected{% endif %}>{{ item[text] }}</option>
+  {% endfor %}
+{% endmacro %}
+{% block content %}
+<h1>Add a report for {{ event.name }}</h1>
+<p class="lead">Fields marked * are required. A new figure is saved as a new report, so earlier figures are kept.</p>
+<form method="post">
+  <fieldset>
+    <legend>Report</legend>
+    <div class="fields">
+      <label>Source * <select name="source_id">{{ options(sources, values.source_id, 'name') }}</select></label>
+      <label>Term used * <select name="term_id">{{ options(terms, values.term_id, 'Label') }}</select></label>
+      <label>Impact * <select name="impact_id">{{ options(impacts, values.impact_id, 'name') }}</select></label>
+      <label>Area * <select name="affected_area_id">{{ options(areas, values.affected_area_id, 'Name') }}</select></label>
+      <label>Report date * <input name="report_date" type="date" value="{{ values.report_date or '' }}"></label>
+      <label>Quantity <input name="quantity" value="{{ values.quantity or '' }}"></label>
+      <label>Unit <input name="unit" value="{{ values.unit or '' }}" placeholder="e.g. people"></label>
+      <label class="wide">Note <textarea name="description" rows="2">{{ values.description or '' }}</textarea></label>
+    </div>
+  </fieldset>
+  <div class="form-actions">
+    {% if duplicate %}
+    <button class="primary" type="submit" name="confirm_duplicate" value="1">Save anyway</button>
+    {% else %}
+    <button class="primary" type="submit">Save report</button>
+    {% endif %}
+    <a href="{{ url_for('event_detail', event_id=event.id) }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

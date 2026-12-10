@@ -1,0 +1,68 @@
+# INSERT: add new knowledge to the flood graph with SPARQL Update (INSERT DATA).
+# Run after select.sparql (python run_sparql.py runs the files in order). Re-running quickstart.py restores the
+# original sample data. All data is illustrative sample data, not real records.
+#
+# The new individuals follow the naming rule <kind>_<next free number> used by the app, and they respect the rules
+# of the ontology: a flood event needs at least one AreaFlooding and one CauseContribution, and a report needs
+# exactly one event, area, source, term, impact and date.
+
+# ====
+# I1 Add the Assam Floods (2022) with a new location and district, its cause, and a first report.
+# One request adds the event and everything it needs. It links to individuals that already exist
+# (:cause_2 Heavy monsoon rainfall, :source_7 The Hindu, :term_1 "deaths", :impact_1 Deaths).
+PREFIX : <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT DATA {
+  GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> {
+    :flood_event_4 a owl:NamedIndividual, :FloodEvent ;
+        :name "Assam Floods" ;
+        :startDate "2022-06-14"^^xsd:date ;
+        :endDate "2022-07-05"^^xsd:date ;
+        :description "Illustrative sample: monsoon flooding in Assam." .
+    :location_4 a owl:NamedIndividual, :Location ;
+        :name "Assam" ; :country "India" ;
+        :latitude "26.20"^^xsd:decimal ; :longitude "92.94"^^xsd:decimal .
+    :area_11 a owl:NamedIndividual, :AffectedArea ;
+        :name "Barpeta" ; :areaType "District" ; :locatedIn :location_4 .
+    :area_flooding_4_11 a owl:NamedIndividual, :AreaFlooding ;
+        :forEvent :flood_event_4 ; :forArea :area_11 ;
+        :floodedFrom "2022-06-15"^^xsd:date ; :floodedUntil "2022-06-30"^^xsd:date ;
+        :severity "Severe" .
+    :cause_contribution_4_2 a owl:NamedIndividual, :CauseContribution ;
+        :forEvent :flood_event_4 ; :forCause :cause_2 ; :contribution "Primary" .
+    :report_27 a owl:NamedIndividual, :Report ;
+        :forEvent :flood_event_4 ; :forArea :area_11 ;
+        :fromSource :source_7 ; :usesTerm :term_1 ; :aboutImpact :impact_1 ;
+        :reportDate "2022-06-20"^^xsd:date ;
+        :quantity "12"^^xsd:decimal ; :unit "people" ;
+        :description "Sample: first report." .
+  }
+}
+
+# ====
+# I1 check: the new event, with its area, location, cause and report.
+PREFIX : <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood#>
+SELECT ?floodEvent ?area ?location ?cause ?reportedBy ?impact ?quantity
+WHERE {
+  GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> {
+    :flood_event_4 :name ?floodEvent .
+    ?f  a :AreaFlooding ; :forEvent :flood_event_4 ; :forArea ?a .
+    ?a  :name ?area ; :locatedIn/:name ?location .
+    ?cc :forEvent :flood_event_4 ; :forCause/:causeType ?cause .
+    ?r  a :Report ; :forEvent :flood_event_4 ;
+        :fromSource/:name ?reportedBy ; :aboutImpact/:name ?impact ; :quantity ?quantity .
+  }
+}
+
+# ====
+# I1 effect: Q4 again. The new event is found through the cause individual it shares with older floods.
+PREFIX : <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood#>
+SELECT ?floodEvent ?startDate
+WHERE {
+  GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> {
+    ?e a :FloodEvent ; :name ?floodEvent ; :startDate ?startDate .
+    FILTER EXISTS { ?cc :forEvent ?e ; :forCause/:causeType "Heavy monsoon rainfall" . }
+  }
+}
+ORDER BY ?startDate

@@ -1,0 +1,12 @@
+{# The contribution dropdown. A value stored before the list existed stays visible. #}
+{% macro contribution_select(name, selected='', label='') %}
+<select name="{{ name }}" {% if label %}aria-label="{{ label }}"{% endif %}>
+  <option value="">Not specified</option>
+  {% for value, text in contribution_choices %}
+  <option value="{{ value }}" {% if value == selected %}selected{% endif %}>{{ text }}</option>
+  {% endfor %}
+  {% if selected and selected not in contribution_choices | map('first') | list %}
+  <option value="{{ selected }}" selected>{{ selected }}</option>
+  {% endif %}
+</select>
+{% endmacro %}

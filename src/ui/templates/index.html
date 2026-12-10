@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Flood Data</h1>
+<p class="lead">One place for flood events, the areas they affect, their causes and responses, and what each source reported over time.</p>
+
+<div class="stats">
+  <div class="stat"><strong>{{ counts.FloodEvent }}</strong><span>Flood events</span></div>
+  <div class="stat"><strong>{{ counts.AffectedArea }}</strong><span>Affected areas</span></div>
+  <div class="stat"><strong>{{ counts.Reports }}</strong><span>Reports</span></div>
+  <div class="stat"><strong>{{ counts.Source }}</strong><span>Sources</span></div>
+  <div class="stat"><strong>{{ counts.Term }}</strong><span>Terms</span></div>
+</div>
+
+<section class="card">
+  <div class="section-head">
+    <h2>Flood events</h2>
+    <div class="actions">
+      <a class="button" href="{{ url_for('events') }}">Search</a>
+      <a class="button primary" href="{{ url_for('new_event') }}">Add flood event</a>
+    </div>
+  </div>
+  {% include "_events_table.html" %}
+</section>
+
+<div class="columns">
+  <section class="card">
+    <div class="section-head"><h2>Rules the triple store doesn't enforce</h2></div>
+    <p class="muted">Applied by the app on every change, and re-checked here against the data.</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Rule</th><th>Status</th></tr>
+        {% for r in rules %}
+        <tr>
+          <td>{{ r.rule }}</td>
+          <td>{% if r.violations %}<span class="badge bad">Broken by: {{ r.violations | join(', ') }}</span>{% else %}<span class="badge ok">OK</span>{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><h2>Knowledge graph</h2></div>
+    <p class="muted">{{ triples }} triples in the {{ store }}.</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Class</th><th>Was table</th><th class="num">Individuals</th></tr>
+        {% for c in classes %}
+        <tr><td>{{ c.name }}</td><td class="muted">{{ c.table }}</td><td class="num">{{ c.count }}</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+# DELETE: remove knowledge from the flood graph.
+# Run last (after update.sparql). D2 leaves the graph in a broken state on purpose, to show the difference from
+# SQLite; run quickstart.py again to restore the sample data. All data is illustrative, not real records.
+
+# ====
+# D1 Remove report 26 (Milestone 4's M2). Nothing points to a report, so deleting all its triples is safe.
+# DELETE WHERE is the short form: the pattern is both what to find and what to delete.
+PREFIX : <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood#>
+DELETE WHERE {
+  GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> { :report_26 ?p ?o . }
+}
+
+# ====
+# D1 check: 26 sample reports + 1 inserted (report 27) - 1 deleted = 26.
+PREFIX : <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood#>
+SELECT (COUNT(?r) AS ?reportsLeft) (SUM(IF(?r = :report_26, 1, 0)) AS ?report26Left)
+WHERE {
+  GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> { ?r a :Report . }
+}
+
+# ====
+# D2 Delete the Kerala Floods event (Milestone 4's M3): no foreign key stops it.
+# In SQLite a foreign key refused this. A triple store has no foreign keys: the delete succeeds and leaves links pointing to an event that no longer exists.
+# (The web app refuses this delete in its business layer, biz/services.py, before anything is sent.)
+PREFIX : <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood#>
+DELETE {
+  GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> { ?e ?p ?o . }
+}
+WHERE {
+  GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> { ?e a :FloodEvent ; :name "Kerala Floods" ; ?p ?o . }
+}
+
+# ====
+# D2 check: the dangling links left behind, per kind of individual.
+# Each still says :forEvent :flood_event_3, but :flood_event_3 has no type or name any more (Open World Assumption: nothing is "invalid", just unknown).
+PREFIX : <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood#>
+SELECT ?kind (COUNT(?x) AS ?danglingLinks)
+WHERE {
+  GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> {
+    ?x :forEvent ?e ; a ?class .
+    FILTER (?class != <http://www.w3.org/2002/07/owl#NamedIndividual>)
+    FILTER NOT EXISTS { ?e a :FloodEvent }
+    BIND (STRAFTER(STR(?class), "#") AS ?kind)
+  }
+}
+GROUP BY ?kind
+ORDER BY ?kind

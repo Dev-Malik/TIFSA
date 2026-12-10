@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% from "_contribution.html" import contribution_select with context %}
+{% block title %}{{ 'Add flood event' if is_new else 'Edit flood event' }}{% endblock %}
+{% block content %}
+<h1>{{ 'Add flood event' if is_new else 'Edit ' ~ event.name }}</h1>
+<p class="lead">Fields marked * are required.</p>
+<form method="post">
+  <fieldset>
+    <legend>Flood event</legend>
+    <div class="fields">
+      <label class="span2">Name * <input name="name" value="{{ values.name or '' }}"></label>
+      <label>Start date * <input name="start_date" type="date" value="{{ values.start_date or '' }}"></label>
+      <label>End date <input name="end_date" type="date" value="{{ values.end_date or '' }}"></label>
+      <label class="wide">Description <textarea name="description" rows="2">{{ values.description or '' }}</textarea></label>
+    </div>
+  </fieldset>
+
+  {% if is_new %}
+  <fieldset id="areas">
+    <legend>Affected areas (at least one) *</legend>
+    <p class="muted">A location or area that already exists is reused. Latitude and longitude only apply to a new location.</p>
+    {% for row in area_rows %}
+    <div class="area-row fields">{% include "_area_fields.html" %}</div>
+    {% endfor %}
+    <button type="button" id="add-area">Add another area</button>
+  </fieldset>
+
+  <fieldset>
+    <legend>Causes (at least one) *</legend>
+    <p class="muted">Tick each cause that applies. Contribution says how much that cause mattered, and is optional.</p>
+    <div class="cause-rows">
+      {% for c in all_causes %}
+      <div class="cause-row">
+        <label class="check"><input type="checkbox" name="cause_id" value="{{ c.id }}" {% if c.id in selected_causes %}checked{% endif %}> {{ c.cause_type }}</label>
+        {{ contribution_select('contribution_' ~ c.id, values.get('contribution_' ~ c.id) or '', 'Contribution of ' ~ c.cause_type) }}
+      </div>
+      {% endfor %}
+      <div class="cause-row new-cause">
+        <label>Or a new cause <input name="new_cause_type" value="{{ values.new_cause_type or '' }}"></label>
+        <label>Its contribution {{ contribution_select('new_cause_contribution', values.new_cause_contribution or '') }}</label>
+      </div>
+    </div>
+  </fieldset>
+  {% endif %}
+
+  <div class="form-actions">
+    <button class="primary" type="submit">{{ 'Save flood event' if is_new else 'Save changes' }}</button>
+    {% if not is_new %}<a href="{{ url_for('event_detail', event_id=event.id) }}">Cancel</a>{% endif %}
+  </div>
+</form>
+
+{% if is_new %}
+<script>
+  // Copy the last area row, blanked, so several areas can be entered at once.
+  document.getElementById('add-area').addEventListener('click', function () {
+    const rows = document.querySelectorAll('.area-row');
+    const copy = rows[rows.length - 1].cloneNode(true);
+    copy.querySelectorAll('input').forEach(function (input) { input.value = ''; });
+    rows[rows.length - 1].after(copy);
+  });
+
+  // A contribution only counts for a ticked cause, so choosing one ticks it.
+  document.querySelectorAll('.cause-row select').forEach(function (select) {
+    select.addEventListener('change', function () {
+      const box = select.closest('.cause-row').querySelector('input[type="checkbox"]');
+      if (box && select.value) { box.checked = true; }
+    });
+  });
+</script>
+{% endif %}
+{% endblock %}

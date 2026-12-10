@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Terms{% endblock %}
+{% block content %}
+<h1>Terms and common concepts</h1>
+<p class="lead">Sources use different terms for the same thing. Mapping a term to a common concept lets their reports be compared.</p>
+
+<form method="post">
+  <fieldset>
+    <legend>Add a term</legend>
+    <div class="fields">
+      <label>Term * <input name="label"></label>
+      <label>Concept
+        <select name="concept_id">
+          <option value="">Not mapped</option>
+          {% for c in concepts %}<option value="{{ c.id }}">{{ c.label }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Or a new concept <input name="new_concept_label"></label>
+    </div>
+    <button class="primary" type="submit">Add term</button>
+  </fieldset>
+</form>
+
+<section class="card">
+  <div class="table-wrap">
+    <table>
+      <tr><th>Term</th><th>Concept</th><th class="num">Reports</th><th>Change mapping</th><th></th></tr>
+      {% for t in terms %}
+      <tr>
+        <td>{{ t.Label }}</td>
+        <td>{% if t.ConceptLabel %}<span class="badge">{{ t.ConceptLabel }}</span>{% else %}<span class="badge none">Not mapped</span>{% endif %}</td>
+        <td class="num">{{ t.ReportCount }}</td>
+        <td>
+          <form class="row-form" method="post" action="{{ url_for('map_term', term_id=t.Id) }}">
+            <select name="concept_id" aria-label="Concept for {{ t.Label }}">
+              <option value="">Not mapped</option>
+              {% for c in concepts %}<option value="{{ c.id }}" {% if c.id == t.CommonConceptId %}selected{% endif %}>{{ c.label }}</option>{% endfor %}
+            </select>
+            <input name="new_concept_label" placeholder="or a new concept" aria-label="New concept for {{ t.Label }}">
+            <button class="small" type="submit">Save</button>
+          </form>
+        </td>
+        <td class="action"><form class="inline" method="post" action="{{ url_for('delete_term', term_id=t.Id) }}">
+          <button class="danger small" type="submit">Delete</button></form></td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,252 @@
+Loaded 1383 triples into <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> on the Virtuoso at http://localhost:8890/sparql.
+
+====================================================================================================
+select.sparql
+====================================================================================================
+
+Q1 What locations are associated with the Kerala Floods?
+location  country
+--------  -------
+Kerala    India
+
+Q2 Which flood events have occurred in Chattogram Division?
+floodEvent                 startDate   endDate
+-------------------------  ----------  ----------
+Bangladesh Eastern Floods  2024-08-20  2024-09-10
+
+Q3 What causes are associated with the Kerala Floods?
+causeType               contribution
+----------------------  ------------
+Heavy monsoon rainfall  Primary
+Dam water release       Contributing
+Landslide               Contributing
+
+Q4 Which flood events are associated with heavy monsoon rainfall?
+floodEvent                 startDate
+-------------------------  ----------
+Kerala Floods              2018-08-08
+Bangladesh Eastern Floods  2024-08-20
+
+Q5 Which areas were affected by the Bangladesh Eastern Floods?
+area      severity  floodedFrom  floodedUntil
+--------  --------  -----------  ------------
+Feni      Severe    2024-08-20   2024-09-08
+Cumilla   Severe    2024-08-21   2024-09-05
+Noakhali  Moderate  2024-08-22   2024-09-10
+
+Q6 Which flood events have affected Cumilla?
+floodEvent                 severity  floodedFrom  floodedUntil
+-------------------------  --------  -----------  ------------
+Bangladesh Eastern Floods  Severe    2024-08-21   2024-09-05
+
+Q7 What emergency responses were carried out for the Bhotekoshi River Flood?
+responseType            startDate   endDate
+----------------------  ----------  ----------
+Search and rescue       2026-07-08  2026-07-14
+Road and bridge repair  2026-07-12
+
+Q8 Which flood events involved search and rescue?
+floodEvent              startDate   endDate
+----------------------  ----------  ----------
+Kerala Floods           2018-08-15  2018-08-21
+Bhotekoshi River Flood  2026-07-08  2026-07-14
+
+Q9 Which assistance providers participated in relief camps?
+provider                              providerType                   role     assistanceDescription
+------------------------------------  -----------------------------  -------  --------------------------------------
+Sample Disaster Management Authority  Government                     Lead     Set up and ran shelters.
+Sample Humanitarian NGO               Non-governmental organisation  Support  Staffed shelters and supplied bedding.
+
+Q10 Which emergency responses involved the Sample Disaster Management Authority?
+responseType            role  assistanceDescription
+----------------------  ----  -----------------------------------------
+Evacuation              Lead  Issued and coordinated evacuation orders.
+Relief camps            Lead  Set up and ran shelters.
+Road and bridge repair  Lead  Temporary bridges and road clearing.
+
+Q11 What reports are associated with the Kerala Floods?
+reportId  reportDate  source                           impact            area            quantity  unit
+--------  ----------  -------------------------------  ----------------  --------------  --------  ------
+18        2018-08-10  The Hindu                        Deaths            Idukki          10        people
+19        2018-08-17  Sample Flood Alert Service       Deaths            Idukki          18        people
+21        2018-08-17  Sample Situation Report Service  Displaced people  Ernakulam       80000     people
+24        2018-08-18  Sample Situation Report Service  Displaced people  Alappuzha       60000     people
+26        2018-08-19  Sample Flood Alert Service       Roads damaged     Alappuzha
+22        2018-08-20  Sample Situation Report Service  Displaced people  Ernakulam       120000    people
+25        2018-08-21  The Hindu                        Houses damaged    Pathanamthitta  800       houses
+23        2018-08-25  Sample Situation Report Service  Displaced people  Ernakulam       40000     people
+20        2018-08-30  Sample Global Disaster Database  Deaths            Idukki          22        people
+
+Q12 What information was reported about the Bhotekoshi River Flood over time? (GROUP BY date)
+reportDate  reports  sources                          impacts
+----------  -------  -------------------------------  -------------------------------------------------
+2026-07-08  1        Sample Flood Alert Service       Deaths
+2026-07-09  3        The Kathmandu Post               Bridges damaged, Deaths, Missing people
+2026-07-10  1        Sample Flood Alert Service       Roads damaged
+2026-07-20  3        Sample Global Disaster Database  Deaths, Houses damaged, Hydropower plants damaged
+
+Q13 Which source provided report 11?
+reportDate  source                           sourceType           url
+----------  -------------------------------  -------------------  -------------------------------------
+2024-08-28  Sample Situation Report Service  Humanitarian report  https://example.org/situation-reports
+
+Q14 What reports were provided by The Kathmandu Post?
+reportId  reportDate  floodEvent              impact           area     quantity  unit
+--------  ----------  ----------------------  ---------------  -------  --------  -------
+2         2026-07-09  Bhotekoshi River Flood  Deaths           Rasuwa   7         people
+4         2026-07-09  Bhotekoshi River Flood  Missing people   Rasuwa   15        people
+6         2026-07-09  Bhotekoshi River Flood  Bridges damaged  Nuwakot  2         bridges
+
+Q15 What impacts were reported in the Sample Global Disaster Database entry of 2026-07-20?
+impact                     area     quantity  unit    termUsed
+-------------------------  -------  --------  ------  ------------------
+Deaths                     Rasuwa   9         people  deaths
+Houses damaged             Nuwakot  40        houses  houses damaged
+Hydropower plants damaged  Rasuwa   2         plants  hydropower damaged
+
+Q16 What impacts were reported for Rasuwa?
+impact                     reports  firstReport  lastReport
+-------------------------  -------  -----------  ----------
+Deaths                     3        2026-07-08   2026-07-20
+Hydropower plants damaged  1        2026-07-20   2026-07-20
+Missing people             1        2026-07-09   2026-07-09
+
+Q17 How did the reported number of displaced people in Cumilla change across reports?
+reportDate  source                           termUsed                quantity  change
+----------  -------------------------------  ----------------------  --------  ------
+2024-08-24  Sample Situation Report Service  displaced persons       20000
+2024-08-28  Sample Situation Report Service  people in relief camps  45000     25000
+2024-09-03  Sample Situation Report Service  displaced persons       30000     -15000
+
+Q18 What terms does The Kathmandu Post use?
+term                 timesUsed
+-------------------  ---------
+bridges washed away  1
+missing              1
+people killed        1
+
+Q19 Which sources use the term 'houses damaged'? (FILTER EXISTS, the SQL IN subquery)
+source                           sourceType
+-------------------------------  -----------------
+Sample Global Disaster Database  Disaster database
+The Hindu                        News media
+
+Q20 What terms were used to describe deaths?
+term           reports
+-------------  -------
+deaths         3
+people killed  3
+fatalities     2
+
+Q21 Which common concept does each term used for an impact refer to?
+impact                     term                    concept
+-------------------------  ----------------------  ---------------------
+Bridges damaged            bridges washed away     Infrastructure damage
+Deaths                     deaths                  Fatality
+Deaths                     fatalities              Fatality
+Deaths                     people killed           Fatality
+Displaced people           displaced persons       Displacement
+Displaced people           evacuated               Displacement
+Displaced people           people in relief camps  Displacement
+Houses damaged             homes destroyed         Housing damage
+Houses damaged             houses damaged          Housing damage
+Hydropower plants damaged  hydropower damaged      Infrastructure damage
+Missing people             missing
+People affected            people affected         Affected population
+Roads damaged              roads blocked           Infrastructure damage
+
+Q22 Which different terms used by different sources refer to the same concept?
+concept                terms  sources  termsUsed
+---------------------  -----  -------  ------------------------------------------------------
+Fatality               3      5        deaths, fatalities, people killed
+Housing damage         2      3        homes destroyed, houses damaged
+Infrastructure damage  3      3        bridges washed away, hydropower damaged, roads blocked
+
+Q23 How are past and current flood events represented with the same concepts?
+floodEvent                 year  concept                reports
+-------------------------  ----  ---------------------  -------
+Kerala Floods              2018  Displacement           4
+Kerala Floods              2018  Fatality               3
+Kerala Floods              2018  Housing damage         1
+Kerala Floods              2018  Infrastructure damage  1
+Bangladesh Eastern Floods  2024  Affected population    2
+Bangladesh Eastern Floods  2024  Displacement           4
+Bangladesh Eastern Floods  2024  Fatality               2
+Bangladesh Eastern Floods  2024  Housing damage         1
+Bhotekoshi River Flood     2026  Fatality               3
+Bhotekoshi River Flood     2026  Housing damage         1
+Bhotekoshi River Flood     2026  Infrastructure damage  3
+
+Q24 How do past and current flood events compare on fatalities and displacement?
+concept       floodEvent                 year  areasReported  peakTotal
+------------  -------------------------  ----  -------------  ---------
+Displacement  Kerala Floods              2018  2              180000
+Displacement  Bangladesh Eastern Floods  2024  2              55000
+Fatality      Kerala Floods              2018  1              22
+Fatality      Bangladesh Eastern Floods  2024  1              6
+Fatality      Bhotekoshi River Flood     2026  1              9
+
+====================================================================================================
+insert.sparql
+====================================================================================================
+
+I1 Add the Assam Floods (2022) with a new location and district, its cause, and a first report.
+Update done: 1383 -> 1423 triples (+40).
+
+I1 check: the new event, with its area, location, cause and report.
+floodEvent    area     location  cause                   reportedBy  impact  quantity
+------------  -------  --------  ----------------------  ----------  ------  --------
+Assam Floods  Barpeta  Assam     Heavy monsoon rainfall  The Hindu   Deaths  12
+
+I1 effect: Q4 again. The new event is found through the cause individual it shares with older floods.
+floodEvent                 startDate
+-------------------------  ----------
+Kerala Floods              2018-08-08
+Assam Floods               2022-06-14
+Bangladesh Eastern Floods  2024-08-20
+
+====================================================================================================
+update.sparql
+====================================================================================================
+
+U1 Road and bridge repair after the Bhotekoshi River Flood has finished on 2026-08-30 (Milestone 4's M1).
+Update done: 1423 -> 1424 triples (+1).
+
+U1 check: Q7 again. Road and bridge repair now has an end date.
+responseType            startDate   endDate
+----------------------  ----------  ----------
+Search and rescue       2026-07-08  2026-07-14
+Road and bridge repair  2026-07-12  2026-08-30
+
+U2 A newer figure replaces the quantity of the Assam report added in insert.sparql (12 -> 18 deaths).
+Update done: 1424 -> 1424 triples (+0).
+
+U2 check: report 27 now says 18, and still has exactly one quantity (:quantity is a functional property).
+quantity  unit
+--------  ------
+18        people
+
+====================================================================================================
+delete.sparql
+====================================================================================================
+
+D1 Remove report 26 (Milestone 4's M2). Nothing points to a report, so deleting all its triples is safe.
+Update done: 1424 -> 1415 triples (-9).
+
+D1 check: 26 sample reports + 1 inserted (report 27) - 1 deleted = 26.
+reportsLeft  report26Left
+-----------  ------------
+26           0
+
+D2 Delete the Kerala Floods event (Milestone 4's M3): no foreign key stops it.
+Update done: 1415 -> 1409 triples (-6).
+
+D2 check: the dangling links left behind, per kind of individual.
+kind               danglingLinks
+-----------------  -------------
+AreaFlooding       4
+CauseContribution  3
+Report             8
+ResponseActivity   4
+
+Done. The graph was changed by insert/update/delete; run quickstart.py to restore the sample data.

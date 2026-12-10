@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Flood events{% endblock %}
+{% block content %}
+<div class="section-head">
+  <h1>Flood events</h1>
+  <a class="button primary" href="{{ url_for('new_event') }}">Add flood event</a>
+</div>
+
+<form method="get" class="card">
+  <div class="fields">
+    <label>Location, country or area <input name="location" value="{{ location }}" placeholder="e.g. Kerala"></label>
+    <label>Impact <input name="impact" value="{{ impact }}" placeholder="e.g. Deaths"></label>
+    <label>Source <input name="source" value="{{ source }}" placeholder="e.g. The Hindu"></label>
+  </div>
+  <div class="form-actions">
+    <button class="primary" type="submit">Search</button>
+    {% if searching %}<a href="{{ url_for('events') }}">Clear</a>{% endif %}
+  </div>
+</form>
+
+<section class="card">
+  {% if events %}
+  <p class="muted">{{ events | length }} flood event(s){% if searching %} match your search{% endif %}.</p>
+  {% include "_events_table.html" %}
+  {% else %}
+  <p class="empty">No flood events match your search.</p>
+  {% endif %}
+</section>
+{% endblock %}

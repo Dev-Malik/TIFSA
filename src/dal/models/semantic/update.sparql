@@ -1,0 +1,52 @@
+# UPDATE: change existing knowledge in the flood graph.
+# SPARQL has no UPDATE keyword. A change is DELETE (the old triple) + INSERT (the new one) in one statement,
+# with a WHERE clause that finds the triples, just like UPDATE ... SET ... WHERE in SQL.
+# Run after insert.sparql. All data is illustrative sample data, not real records.
+
+# ====
+# U1 Road and bridge repair after the Bhotekoshi River Flood has finished on 2026-08-30 (Milestone 4's M1).
+# The response activity had no :endDate (still ongoing). OPTIONAL makes the same statement work whether or
+# not an old end date exists: when ?oldEnd is unbound, the DELETE part simply removes nothing.
+PREFIX : <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+DELETE { GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> { ?ra :endDate ?oldEnd } }
+INSERT { GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> { ?ra :endDate "2026-08-30"^^xsd:date } }
+WHERE {
+  GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> {
+    ?ra a :ResponseActivity ;
+        :forEvent/:name "Bhotekoshi River Flood" ;
+        :forResponse/:responseType "Road and bridge repair" .
+    OPTIONAL { ?ra :endDate ?oldEnd }
+  }
+}
+
+# ====
+# U1 check: Q7 again. Road and bridge repair now has an end date.
+PREFIX : <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood#>
+SELECT ?responseType ?startDate ?endDate
+WHERE {
+  GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> {
+    ?ra a :ResponseActivity ;
+        :forEvent/:name "Bhotekoshi River Flood" ;
+        :forResponse/:responseType ?responseType ;
+        :startDate ?startDate .
+    OPTIONAL { ?ra :endDate ?endDate }
+  }
+}
+ORDER BY ?startDate
+
+# ====
+# U2 A newer figure replaces the quantity of the Assam report added in insert.sparql (12 -> 18 deaths).
+PREFIX : <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+DELETE { GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> { :report_27 :quantity ?old } }
+INSERT { GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> { :report_27 :quantity "18"^^xsd:decimal } }
+WHERE  { GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> { :report_27 :quantity ?old } }
+
+# ====
+# U2 check: report 27 now says 18, and still has exactly one quantity (:quantity is a functional property).
+PREFIX : <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood#>
+SELECT ?quantity ?unit
+WHERE {
+  GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> { :report_27 :quantity ?quantity ; :unit ?unit . }
+}

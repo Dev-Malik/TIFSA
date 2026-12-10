@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% from "_contribution.html" import contribution_select with context %}
+{% block title %}{{ event.name }}{% endblock %}
+{% block content %}
+<section class="card event-head">
+  <div>
+    <h1>{{ event.name }}</h1>
+    <p><span class="badge">{{ event.start_date }} to {{ event.end_date or 'ongoing' }}</span></p>
+    {% if event.description %}<p class="muted">{{ event.description }}</p>{% endif %}
+  </div>
+  <div class="actions">
+    <a class="button" href="{{ url_for('edit_event', event_id=event.id) }}">Edit</a>
+    <form class="inline" method="post" action="{{ url_for('delete_event', event_id=event.id) }}"
+          onsubmit="return confirm('Delete this flood event?');">
+      <button class="danger" type="submit">Delete flood event</button>
+    </form>
+  </div>
+</section>
+
+<section class="card">
+  <div class="section-head"><h2>Affected areas ({{ areas | length }})</h2></div>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Area</th><th>Type</th><th>Location</th><th>Flooded from</th><th>Flooded until</th><th>Severity</th><th></th></tr>
+      {% for a in areas %}
+      <tr>
+        <td>{{ a.Name }}</td>
+        <td>{{ a.AreaType or '' }}</td>
+        <td>{{ a.LocationName }}, {{ a.Country }}</td>
+        <td class="nowrap">{{ a.FloodedFrom or '' }}</td>
+        <td class="nowrap">{{ a.FloodedUntil or '' }}</td>
+        <td>{% if a.Severity %}<span class="badge {{ a.Severity | lower }}">{{ a.Severity }}</span>{% endif %}</td>
+        <td class="action"><form class="inline" method="post" action="{{ url_for('remove_area', event_id=event.id, area_id=a.Id) }}">
+          <button class="danger small" type="submit">Remove</button></form></td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+  <details class="add">
+    <summary>Add an area</summary>
+    <form method="post" action="{{ url_for('add_area', event_id=event.id) }}">
+      <div class="fields">
+        {% set row = {} %}{% include "_area_fields.html" %}
+      </div>
+      <button class="primary" type="submit">Add area</button>
+    </form>
+  </details>
+</section>
+
+<section class="card">
+  <div class="section-head"><h2>Causes ({{ causes | length }})</h2></div>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Cause</th><th>Contribution</th><th></th></tr>
+      {% for c in causes %}
+      <tr>
+        <td>{{ c.CauseType }}</td>
+        <td>
+          <form class="cell-form" method="post" action="{{ url_for('update_cause_contribution', event_id=event.id, cause_id=c.Id) }}">
+            {{ contribution_select('contribution', c.Contribution or '', 'Contribution of ' ~ c.CauseType) }}
+            <button class="small" type="submit">Save</button>
+          </form>
+        </td>
+        <td class="action"><form class="inline" method="post" action="{{ url_for('remove_cause', event_id=event.id, cause_id=c.Id) }}">
+          <button class="danger small" type="submit">Remove</button></form></td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+  <details class="add">
+    <summary>Add a cause</summary>
+    <form method="post" action="{{ url_for('add_cause', event_id=event.id) }}">
+      <div class="fields">
+        <label>Cause
+          <select name="cause_id">
+            <option value="">Choose</option>
+            {% for c in all_causes %}<option value="{{ c.id }}">{{ c.cause_type }}</option>{% endfor %}
+          </select>
+        </label>
+        <label>Or a new cause <input name="new_cause_type"></label>
+        <label>Contribution {{ contribution_select('contribution') }}</label>
+      </div>
+      <button class="primary" type="submit">Add cause</button>
+    </form>
+  </details>
+</section>
+
+<section class="card">
+  <div class="section-head"><h2>Emergency responses ({{ responses | length }})</h2></div>
+  {% if responses %}
+  <div class="table-wrap">
+    <table>
+      <tr><th>Response</th><th>Start</th><th>End</th><th>Providers</th><th></th></tr>
+      {% for r in responses %}
+      <tr>
+        <td>{{ r.ResponseType }}</td>
+        <td class="nowrap">{{ r.StartDate or '' }}</td>
+        <td class="nowrap">{{ r.EndDate or '' }}</td>
+        <td>{{ r.Providers or '' }}</td>
+        <td class="action"><form class="inline" method="post" action="{{ url_for('remove_response', event_id=event.id, response_id=r.Id) }}">
+          <button class="danger small" type="submit">Remove</button></form></td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+  {% else %}
+  <p class="empty">No responses recorded yet.</p>
+  {% endif %}
+  <details class="add">
+    <summary>Add a response</summary>
+    <form method="post" action="{{ url_for('add_response', event_id=event.id) }}">
+      <div class="fields">
+        <label>Response
+          <select name="response_id">
+            <option value="">Choose</option>
+            {% for r in all_responses %}<option value="{{ r.id }}">{{ r.response_type }}</option>{% endfor %}
+          </select>
+        </label>
+        <label>Or a new response <input name="new_response_type"></label>
+        <label>Provider
+          <select name="provider_id">
+            <option value="">Choose</option>
+            {% for p in all_providers %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}
+          </select>
+        </label>
+        <label>Or a new provider <input name="new_provider_name"></label>
+        <label>Role <input name="role" placeholder="e.g. Lead"></label>
+        <label>Start <input name="start_date" type="date"></label>
+        <label>End <input name="end_date" type="date"></label>
+      </div>
+      <button class="primary" type="submit">Add response</button>
+    </form>
+  </details>
+</section>
+
+<section class="card">
+  <div class="section-head">
+    <h2>Reports ({{ reports | length }})</h2>
+    <a class="button primary" href="{{ url_for('new_report', event_id=event.id) }}">Add a report</a>
+  </div>
+  {% if reports %}
+  <div class="table-wrap">
+    <table>
+      <tr><th>Date</th><th>Source</th><th>Term used</th><th>Concept</th><th>Impact</th><th>Area</th><th class="num">Quantity</th><th>Unit</th><th>Note</th><th></th></tr>
+      {% for r in reports %}
+      <tr>
+        <td class="nowrap">{{ r.ReportDate }}</td>
+        <td>{{ r.SourceName }}</td>
+        <td>{{ r.TermLabel }}</td>
+        <td>{% if r.ConceptLabel %}<span class="badge">{{ r.ConceptLabel }}</span>{% else %}<span class="badge none">Not mapped</span>{% endif %}</td>
+        <td>{{ r.ImpactName }}</td>
+        <td>{{ r.AreaName }}</td>
+        <td class="num">{% if r.Quantity is not none %}{{ r.Quantity | int if r.Quantity == r.Quantity | int else r.Quantity }}{% endif %}</td>
+        <td>{{ r.Unit or '' }}</td>
+        <td>{{ r.Description or '' }}</td>
+        <td class="action"><form class="inline" method="post" action="{{ url_for('delete_report', event_id=event.id, report_id=r.Id) }}"
+                  onsubmit="return confirm('Delete this report?');">
+          <button class="danger small" type="submit">Delete</button></form></td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+  {% else %}
+  <p class="empty">No reports yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,422 @@
+# SELECT queries over the flood knowledge graph: the SPARQL versions of Milestone 4's Q1-Q24
+# (Assignment 4/src/dal/models/relational/sql/queries.sql), in the same order and with the same answers.
+#
+# Each block between "# ====" lines is one complete query: paste it into Virtuoso Conductor
+# (Linked Data -> SPARQL) or run them all with:  python run_sparql.py   (or --memory without Virtuoso)
+#
+# How the relational joins became graph patterns:
+#   - a foreign key  (AffectedArea.LocationId)          -> an object property  (?area :locatedIn ?location)
+#   - a relationship table with attributes (Affects)     -> a class (:AreaFlooding) linked by :forEvent / :forArea
+#   - a column        (FloodEvent.Name)                  -> a datatype property (?event :name "Kerala Floods")
+#   - p1/p2 is a property path: follow p1, then p2 (one hop through an intermediate node, no join needed)
+# All data is illustrative sample data, not real records.
+
+# ====
+# Q1 What locations are associated with the Kerala Floods?
+# Event -> AreaFlooding -> AffectedArea -> Location, the same path as the three joins in SQL.
+PREFIX : <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood#>
+SELECT DISTINCT ?location ?country
+WHERE {
+  GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> {
+    ?event    :name "Kerala Floods" .
+    ?flooding a :AreaFlooding ; :forEvent ?event ; :forArea ?area .
+    ?area     :locatedIn ?l .
+    ?l        :name ?location ; :country ?country .
+  }
+}
+
+# ====
+# Q2 Which flood events have occurred in Chattogram Division?
+# OPTIONAL keeps an event that has no end date (like a nullable column).
+PREFIX : <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood#>
+SELECT DISTINCT ?floodEvent ?startDate ?endDate
+WHERE {
+  GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> {
+    ?l        :name "Chattogram Division" .
+    ?area     :locatedIn ?l .
+    ?flooding a :AreaFlooding ; :forArea ?area ; :forEvent ?e .
+    ?e        :name ?floodEvent ; :startDate ?startDate .
+    OPTIONAL { ?e :endDate ?endDate }
+  }
+}
+
+# ====
+# Q3 What causes are associated with the Kerala Floods?
+PREFIX : <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood#>
+SELECT ?causeType ?contribution
+WHERE {
+  GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> {
+    ?cc a :CauseContribution ;
+        :forEvent/:name "Kerala Floods" ;
+        :forCause/:causeType ?causeType ;
+        :contribution ?contribution .
+  }
+}
+ORDER BY DESC(?contribution) ?causeType
+
+# ====
+# Q4 Which flood events are associated with heavy monsoon rainfall?
+# SQL used "WHERE Id IN (subquery)"; the SPARQL equivalent is FILTER EXISTS { pattern }.
+PREFIX : <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood#>
+SELECT ?floodEvent ?startDate
+WHERE {
+  GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> {
+    ?e a :FloodEvent ; :name ?floodEvent ; :startDate ?startDate .
+    FILTER EXISTS {
+      ?cc :forEvent ?e ; :forCause/:causeType "Heavy monsoon rainfall" .
+    }
+  }
+}
+ORDER BY ?startDate
+
+# ====
+# Q5 Which areas were affected by the Bangladesh Eastern Floods?
+# Severity and the flooding dates belong to the relationship, so they sit on the :AreaFlooding node.
+PREFIX : <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood#>
+SELECT ?area ?severity ?floodedFrom ?floodedUntil
+WHERE {
+  GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> {
+    ?f a :AreaFlooding ;
+       :forEvent/:name "Bangladesh Eastern Floods" ;
+       :forArea/:name ?area ;
+       :severity ?severity .
+    OPTIONAL { ?f :floodedFrom ?floodedFrom }
+    OPTIONAL { ?f :floodedUntil ?floodedUntil }
+  }
+}
+ORDER BY ?floodedFrom
+
+# ====
+# Q6 Which flood events have affected Cumilla?
+PREFIX : <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood#>
+SELECT ?floodEvent ?severity ?floodedFrom ?floodedUntil
+WHERE {
+  GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> {
+    ?f a :AreaFlooding ;
+       :forArea/:name "Cumilla" ;
+       :forEvent/:name ?floodEvent ;
+       :severity ?severity .
+    OPTIONAL { ?f :floodedFrom ?floodedFrom }
+    OPTIONAL { ?f :floodedUntil ?floodedUntil }
+  }
+}
+
+# ====
+# Q7 What emergency responses were carried out for the Bhotekoshi River Flood?
+# No :endDate triple means the response is still ongoing (in SQL: EndDate IS NULL).
+PREFIX : <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood#>
+SELECT ?responseType ?startDate ?endDate
+WHERE {
+  GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> {
+    ?ra a :ResponseActivity ;
+        :forEvent/:name "Bhotekoshi River Flood" ;
+        :forResponse/:responseType ?responseType ;
+        :startDate ?startDate .
+    OPTIONAL { ?ra :endDate ?endDate }
+  }
+}
+ORDER BY ?startDate
+
+# ====
+# Q8 Which flood events involved search and rescue?
+PREFIX : <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood#>
+SELECT ?floodEvent ?startDate ?endDate
+WHERE {
+  GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> {
+    ?ra a :ResponseActivity ;
+        :forResponse/:responseType "Search and rescue" ;
+        :forEvent/:name ?floodEvent ;
+        :startDate ?startDate .
+    OPTIONAL { ?ra :endDate ?endDate }
+  }
+}
+ORDER BY ?startDate
+
+# ====
+# Q9 Which assistance providers participated in relief camps?
+PREFIX : <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood#>
+SELECT ?provider ?providerType ?role ?assistanceDescription
+WHERE {
+  GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> {
+    ?p a :Provision ;
+       :forResponse/:responseType "Relief camps" ;
+       :byProvider ?ap .
+    ?ap :name ?provider ; :providerType ?providerType .
+    OPTIONAL { ?p :role ?role }
+    OPTIONAL { ?p :assistanceDescription ?assistanceDescription }
+  }
+}
+ORDER BY ?provider
+
+# ====
+# Q10 Which emergency responses involved the Sample Disaster Management Authority?
+PREFIX : <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood#>
+SELECT ?responseType ?role ?assistanceDescription
+WHERE {
+  GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> {
+    ?p a :Provision ;
+       :byProvider/:name "Sample Disaster Management Authority" ;
+       :forResponse/:responseType ?responseType .
+    OPTIONAL { ?p :role ?role }
+    OPTIONAL { ?p :assistanceDescription ?assistanceDescription }
+  }
+}
+ORDER BY ?responseType
+
+# ====
+# Q11 What reports are associated with the Kerala Floods?
+# A report has no Id column any more; its number is part of its IRI (:report_18), so STRAFTER extracts it.
+PREFIX : <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?reportId ?reportDate ?source ?impact ?area ?quantity ?unit
+WHERE {
+  GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> {
+    ?r a :Report ;
+       :forEvent/:name "Kerala Floods" ;
+       :reportDate ?reportDate ;
+       :fromSource/:name ?source ;
+       :aboutImpact/:name ?impact ;
+       :forArea/:name ?area .
+    OPTIONAL { ?r :quantity ?quantity }
+    OPTIONAL { ?r :unit ?unit }
+    BIND (xsd:integer(STRAFTER(STR(?r), "report_")) AS ?reportId)
+  }
+}
+ORDER BY ?reportDate ?reportId
+
+# ====
+# Q12 What information was reported about the Bhotekoshi River Flood over time? (GROUP BY date)
+PREFIX : <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood#>
+SELECT ?reportDate (COUNT(?r) AS ?reports)
+       (GROUP_CONCAT(DISTINCT ?source; separator=", ") AS ?sources)
+       (GROUP_CONCAT(DISTINCT ?impact; separator=", ") AS ?impacts)
+WHERE {
+  GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> {
+    ?r a :Report ;
+       :forEvent/:name "Bhotekoshi River Flood" ;
+       :reportDate ?reportDate ;
+       :fromSource/:name ?source ;
+       :aboutImpact/:name ?impact .
+  }
+}
+GROUP BY ?reportDate
+ORDER BY ?reportDate
+
+# ====
+# Q13 Which source provided report 11?
+# An individual is named directly by its IRI, like WHERE Id = 11.
+PREFIX : <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood#>
+SELECT ?reportDate ?source ?sourceType ?url
+WHERE {
+  GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> {
+    :report_11 :reportDate ?reportDate ; :fromSource ?s .
+    ?s :name ?source ; :sourceType ?sourceType .
+    OPTIONAL { ?s :url ?url }
+  }
+}
+
+# ====
+# Q14 What reports were provided by The Kathmandu Post?
+PREFIX : <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?reportId ?reportDate ?floodEvent ?impact ?area ?quantity ?unit
+WHERE {
+  GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> {
+    ?r a :Report ;
+       :fromSource/:name "The Kathmandu Post" ;
+       :reportDate ?reportDate ;
+       :forEvent/:name ?floodEvent ;
+       :aboutImpact/:name ?impact ;
+       :forArea/:name ?area .
+    OPTIONAL { ?r :quantity ?quantity }
+    OPTIONAL { ?r :unit ?unit }
+    BIND (xsd:integer(STRAFTER(STR(?r), "report_")) AS ?reportId)
+  }
+}
+ORDER BY ?reportDate ?reportId
+
+# ====
+# Q15 What impacts were reported in the Sample Global Disaster Database entry of 2026-07-20?
+# Dates are typed literals: "2026-07-20"^^xsd:date, not plain text.
+PREFIX : <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?impact ?area ?quantity ?unit ?termUsed
+WHERE {
+  GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> {
+    ?r a :Report ;
+       :fromSource/:name "Sample Global Disaster Database" ;
+       :reportDate "2026-07-20"^^xsd:date ;
+       :aboutImpact/:name ?impact ;
+       :forArea/:name ?area ;
+       :usesTerm/:label ?termUsed .
+    OPTIONAL { ?r :quantity ?quantity }
+    OPTIONAL { ?r :unit ?unit }
+  }
+}
+ORDER BY ?impact
+
+# ====
+# Q16 What impacts were reported for Rasuwa?
+PREFIX : <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood#>
+SELECT ?impact (COUNT(?r) AS ?reports) (MIN(?date) AS ?firstReport) (MAX(?date) AS ?lastReport)
+WHERE {
+  GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> {
+    ?r a :Report ;
+       :forArea/:name "Rasuwa" ;
+       :aboutImpact/:name ?impact ;
+       :reportDate ?date .
+  }
+}
+GROUP BY ?impact
+ORDER BY ?impact
+
+# ====
+# Q17 How did the reported number of displaced people in Cumilla change across reports?
+# SPARQL has no LAG() window function, so the query joins two cases with UNION:
+#  1. a report with an earlier one: pair it with the previous report (?p), the one with no other report dated
+#     between the two (FILTER NOT EXISTS), and subtract;
+#  2. the first report (no earlier report exists), whose change stays empty.
+# Each { } block is evaluated on its own, so both cases repeat the pattern that finds the report (?r).
+PREFIX : <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood#>
+SELECT ?reportDate ?source ?termUsed ?quantity ?change
+WHERE {
+  GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> {
+    ?e   :name "Bangladesh Eastern Floods" .
+    ?a   :name "Cumilla" .
+    ?imp :name "Displaced people" .
+    {
+      ?r a :Report ; :forEvent ?e ; :forArea ?a ; :aboutImpact ?imp ;
+         :reportDate ?reportDate ; :quantity ?quantity ;
+         :fromSource/:name ?source ; :usesTerm/:label ?termUsed .
+      ?p a :Report ; :forEvent ?e ; :forArea ?a ; :aboutImpact ?imp ;
+         :reportDate ?previousDate ; :quantity ?previousQuantity .
+      FILTER (?previousDate < ?reportDate)
+      FILTER NOT EXISTS {
+        ?m a :Report ; :forEvent ?e ; :forArea ?a ; :aboutImpact ?imp ; :reportDate ?middleDate .
+        FILTER (?middleDate > ?previousDate && ?middleDate < ?reportDate)
+      }
+      BIND (?quantity - ?previousQuantity AS ?change)
+    }
+    UNION
+    {
+      ?r a :Report ; :forEvent ?e ; :forArea ?a ; :aboutImpact ?imp ;
+         :reportDate ?reportDate ; :quantity ?quantity ;
+         :fromSource/:name ?source ; :usesTerm/:label ?termUsed .
+      FILTER NOT EXISTS {
+        ?m a :Report ; :forEvent ?e ; :forArea ?a ; :aboutImpact ?imp ; :reportDate ?earlierDate .
+        FILTER (?earlierDate < ?reportDate)
+      }
+    }
+  }
+}
+ORDER BY ?reportDate
+
+# ====
+# Q18 What terms does The Kathmandu Post use?
+# The model has no "source uses term" link, so a source's terms are the ones used in its reports.
+PREFIX : <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood#>
+SELECT ?term (COUNT(?r) AS ?timesUsed)
+WHERE {
+  GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> {
+    ?r a :Report ;
+       :fromSource/:name "The Kathmandu Post" ;
+       :usesTerm/:label ?term .
+  }
+}
+GROUP BY ?term
+ORDER BY ?term
+
+# ====
+# Q19 Which sources use the term 'houses damaged'? (FILTER EXISTS, the SQL IN subquery)
+PREFIX : <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood#>
+SELECT ?source ?sourceType
+WHERE {
+  GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> {
+    ?s a :Source ; :name ?source ; :sourceType ?sourceType .
+    FILTER EXISTS { ?r :fromSource ?s ; :usesTerm/:label "houses damaged" . }
+  }
+}
+ORDER BY ?source
+
+# ====
+# Q20 What terms were used to describe deaths?
+PREFIX : <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood#>
+SELECT ?term (COUNT(?r) AS ?reports)
+WHERE {
+  GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> {
+    ?r a :Report ;
+       :aboutImpact/:name "Deaths" ;
+       :usesTerm/:label ?term .
+  }
+}
+GROUP BY ?term
+ORDER BY DESC(?reports) ?term
+
+# ====
+# Q21 Which common concept does each term used for an impact refer to?
+# OPTIONAL plays the role of SQL's LEFT JOIN: the term "missing" has no :mapsTo, so ?concept stays empty.
+PREFIX : <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood#>
+SELECT DISTINCT ?impact ?term ?concept
+WHERE {
+  GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> {
+    ?r a :Report ; :aboutImpact/:name ?impact ; :usesTerm ?t .
+    ?t :label ?term .
+    OPTIONAL { ?t :mapsTo/:label ?concept }
+  }
+}
+ORDER BY ?impact ?term
+
+# ====
+# Q22 Which different terms used by different sources refer to the same concept?
+PREFIX : <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood#>
+SELECT ?concept (COUNT(DISTINCT ?t) AS ?terms) (COUNT(DISTINCT ?s) AS ?sources)
+       (GROUP_CONCAT(DISTINCT ?term; separator=", ") AS ?termsUsed)
+WHERE {
+  GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> {
+    ?r a :Report ; :usesTerm ?t ; :fromSource ?s .
+    ?t :label ?term ; :mapsTo/:label ?concept .
+  }
+}
+GROUP BY ?concept
+HAVING (COUNT(DISTINCT ?t) > 1 && COUNT(DISTINCT ?s) > 1)
+ORDER BY ?concept
+
+# ====
+# Q23 How are past and current flood events represented with the same concepts?
+PREFIX : <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood#>
+SELECT ?floodEvent ?year ?concept (COUNT(?r) AS ?reports)
+WHERE {
+  GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> {
+    ?r a :Report ; :forEvent ?e ; :usesTerm/:mapsTo/:label ?concept .
+    ?e :name ?floodEvent ; :startDate ?start .
+    BIND (SUBSTR(STR(?start), 1, 4) AS ?year)
+  }
+}
+GROUP BY ?floodEvent ?year ?concept
+ORDER BY ?year ?concept
+
+# ====
+# Q24 How do past and current flood events compare on fatalities and displacement?
+# The inner SELECT (a subquery) takes the peak value per event, area and concept; the outer query sums those
+# peaks per event and concept. The total adds each area's worst day, not one simultaneous figure.
+PREFIX : <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood#>
+SELECT ?concept ?floodEvent ?year (COUNT(?a) AS ?areasReported) (SUM(?peak) AS ?peakTotal)
+WHERE {
+  {
+    SELECT ?e ?a ?c (MAX(?q) AS ?peak)
+    WHERE {
+      GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> {
+        ?r a :Report ; :forEvent ?e ; :forArea ?a ; :usesTerm/:mapsTo ?c ; :quantity ?q .
+      }
+    }
+    GROUP BY ?e ?a ?c
+  }
+  GRAPH <https://gitlab.csc.uvic.ca/devmalik/tifsa/flood/> {
+    ?c :label ?concept .
+    FILTER (?concept IN ("Fatality", "Displacement"))
+    ?e :name ?floodEvent ; :startDate ?start .
+  }
+  BIND (SUBSTR(STR(?start), 1, 4) AS ?year)
+}
+GROUP BY ?concept ?floodEvent ?year
+ORDER BY ?concept ?year

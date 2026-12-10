@@ -1,0 +1,980 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  flood.rdf - instance data (ABox) for the flood ontology (flood.owl).
+  Generated from the Milestone 4 relational seed data (create_tables.sql + seed.sql).
+  Each individual is named after its class and its relational Id, e.g. flood_event_1 is FloodEvent row 1;
+  relationship individuals are named after both ends, e.g. area_flooding_1_2 is event 1 affecting area 2.
+
+  ILLUSTRATIVE SAMPLE DATA - NOT REAL RECORDS. Quantities, reports, providers and descriptions are invented.
+  The news outlets named are real, but the reports credited to them are invented. Do not cite these figures.
+-->
+<rdf:RDF
+  xml:base="https://gitlab.csc.uvic.ca/devmalik/tifsa/flood"
+  xmlns="https://gitlab.csc.uvic.ca/devmalik/tifsa/flood#"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+
+  <!-- FloodEvent (table FloodEvent) -->
+  <FloodEvent rdf:about="#flood_event_1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <description>Illustrative sample: sudden river flood in northern Nepal.</description>
+    <endDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-07-15</endDate>
+    <name>Bhotekoshi River Flood</name>
+    <startDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-07-08</startDate>
+  </FloodEvent>
+  <FloodEvent rdf:about="#flood_event_2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <description>Illustrative sample: monsoon flooding in Cumilla and neighbouring districts.</description>
+    <endDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-09-10</endDate>
+    <name>Bangladesh Eastern Floods</name>
+    <startDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-08-20</startDate>
+  </FloodEvent>
+  <FloodEvent rdf:about="#flood_event_3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <description>Illustrative sample: statewide monsoon flooding and landslides.</description>
+    <endDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-08-26</endDate>
+    <name>Kerala Floods</name>
+    <startDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-08-08</startDate>
+  </FloodEvent>
+
+  <!-- Location (table Location) -->
+  <Location rdf:about="#location_1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <country>Nepal</country>
+    <latitude rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">27.7</latitude>
+    <longitude rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">85.3</longitude>
+    <name>Bagmati Province</name>
+  </Location>
+  <Location rdf:about="#location_2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <country>Bangladesh</country>
+    <latitude rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">23</latitude>
+    <longitude rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">91.4</longitude>
+    <name>Chattogram Division</name>
+  </Location>
+  <Location rdf:about="#location_3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <country>India</country>
+    <latitude rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.5</latitude>
+    <longitude rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">76.3</longitude>
+    <name>Kerala</name>
+  </Location>
+
+  <!-- AffectedArea (table AffectedArea) -->
+  <AffectedArea rdf:about="#area_1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <areaType>District</areaType>
+    <description>Upstream district on the Bhotekoshi.</description>
+    <locatedIn rdf:resource="#location_1"/>
+    <name>Rasuwa</name>
+  </AffectedArea>
+  <AffectedArea rdf:about="#area_2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <areaType>District</areaType>
+    <description>Downstream district.</description>
+    <locatedIn rdf:resource="#location_1"/>
+    <name>Nuwakot</name>
+  </AffectedArea>
+  <AffectedArea rdf:about="#area_3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <areaType>District</areaType>
+    <description>Downstream district.</description>
+    <locatedIn rdf:resource="#location_1"/>
+    <name>Dhading</name>
+  </AffectedArea>
+  <AffectedArea rdf:about="#area_4">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <areaType>District</areaType>
+    <description>District on the Gumti river.</description>
+    <locatedIn rdf:resource="#location_2"/>
+    <name>Cumilla</name>
+  </AffectedArea>
+  <AffectedArea rdf:about="#area_5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <areaType>District</areaType>
+    <description>Coastal-plain district.</description>
+    <locatedIn rdf:resource="#location_2"/>
+    <name>Feni</name>
+  </AffectedArea>
+  <AffectedArea rdf:about="#area_6">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <areaType>District</areaType>
+    <description>Coastal district.</description>
+    <locatedIn rdf:resource="#location_2"/>
+    <name>Noakhali</name>
+  </AffectedArea>
+  <AffectedArea rdf:about="#area_7">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <areaType>District</areaType>
+    <description>Lowland district on the Periyar river.</description>
+    <locatedIn rdf:resource="#location_3"/>
+    <name>Ernakulam</name>
+  </AffectedArea>
+  <AffectedArea rdf:about="#area_8">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <areaType>District</areaType>
+    <description>Low-lying backwater district.</description>
+    <locatedIn rdf:resource="#location_3"/>
+    <name>Alappuzha</name>
+  </AffectedArea>
+  <AffectedArea rdf:about="#area_9">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <areaType>District</areaType>
+    <description>District on the Pamba river.</description>
+    <locatedIn rdf:resource="#location_3"/>
+    <name>Pathanamthitta</name>
+  </AffectedArea>
+  <AffectedArea rdf:about="#area_10">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <areaType>District</areaType>
+    <description>Hilly district with reservoirs.</description>
+    <locatedIn rdf:resource="#location_3"/>
+    <name>Idukki</name>
+  </AffectedArea>
+
+  <!-- Cause (table Cause) -->
+  <Cause rdf:about="#cause_1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <causeType>Glacial lake outburst</causeType>
+    <description>Sudden release of water from a glacial lake.</description>
+  </Cause>
+  <Cause rdf:about="#cause_2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <causeType>Heavy monsoon rainfall</causeType>
+    <description>Prolonged or intense seasonal rainfall.</description>
+  </Cause>
+  <Cause rdf:about="#cause_3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <causeType>Upstream river inflow</causeType>
+    <description>High river flow arriving from upstream catchments.</description>
+  </Cause>
+  <Cause rdf:about="#cause_4">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <causeType>Dam water release</causeType>
+    <description>Controlled or emergency release from reservoirs.</description>
+  </Cause>
+  <Cause rdf:about="#cause_5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <causeType>Landslide</causeType>
+    <description>Slope failure that blocks or redirects rivers.</description>
+  </Cause>
+
+  <!-- Impact (table Impact) -->
+  <Impact rdf:about="#impact_1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <description>People who died because of the flood.</description>
+    <name>Deaths</name>
+  </Impact>
+  <Impact rdf:about="#impact_2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <description>People forced to leave their homes.</description>
+    <name>Displaced people</name>
+  </Impact>
+  <Impact rdf:about="#impact_3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <description>Houses partly or fully damaged.</description>
+    <name>Houses damaged</name>
+  </Impact>
+  <Impact rdf:about="#impact_4">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <description>Road length damaged or blocked.</description>
+    <name>Roads damaged</name>
+  </Impact>
+  <Impact rdf:about="#impact_5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <description>Bridges damaged or washed away.</description>
+    <name>Bridges damaged</name>
+  </Impact>
+  <Impact rdf:about="#impact_6">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <description>Hydropower facilities damaged.</description>
+    <name>Hydropower plants damaged</name>
+  </Impact>
+  <Impact rdf:about="#impact_7">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <description>People affected in any way.</description>
+    <name>People affected</name>
+  </Impact>
+  <Impact rdf:about="#impact_8">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <description>People reported missing.</description>
+    <name>Missing people</name>
+  </Impact>
+
+  <!-- EmergencyResponse (table EmergencyResponse) -->
+  <EmergencyResponse rdf:about="#response_1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <description>Locating and rescuing people at risk.</description>
+    <responseType>Search and rescue</responseType>
+  </EmergencyResponse>
+  <EmergencyResponse rdf:about="#response_2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <description>Moving people out of flooded or at-risk areas.</description>
+    <responseType>Evacuation</responseType>
+  </EmergencyResponse>
+  <EmergencyResponse rdf:about="#response_3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <description>Temporary shelter for displaced people.</description>
+    <responseType>Relief camps</responseType>
+  </EmergencyResponse>
+  <EmergencyResponse rdf:about="#response_4">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <description>Distributing food and drinking water.</description>
+    <responseType>Food and water distribution</responseType>
+  </EmergencyResponse>
+  <EmergencyResponse rdf:about="#response_5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <description>Treating injuries and preventing disease.</description>
+    <responseType>Medical aid</responseType>
+  </EmergencyResponse>
+  <EmergencyResponse rdf:about="#response_6">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <description>Restoring damaged transport links.</description>
+    <responseType>Road and bridge repair</responseType>
+  </EmergencyResponse>
+
+  <!-- AssistanceProvider (table AssistanceProvider) -->
+  <AssistanceProvider rdf:about="#provider_1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <name>Sample National Army</name>
+    <providerType>Military</providerType>
+  </AssistanceProvider>
+  <AssistanceProvider rdf:about="#provider_2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <name>Sample Disaster Management Authority</name>
+    <providerType>Government</providerType>
+  </AssistanceProvider>
+  <AssistanceProvider rdf:about="#provider_3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <name>Sample Humanitarian NGO</name>
+    <providerType>Non-governmental organisation</providerType>
+  </AssistanceProvider>
+  <AssistanceProvider rdf:about="#provider_4">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <name>Sample International Relief Agency</name>
+    <providerType>International organisation</providerType>
+  </AssistanceProvider>
+  <AssistanceProvider rdf:about="#provider_5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <name>Sample Community Volunteers</name>
+    <providerType>Community group</providerType>
+  </AssistanceProvider>
+
+  <!-- Source (table Source) -->
+  <Source rdf:about="#source_1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <name>Sample Global Disaster Database</name>
+    <sourceType>Disaster database</sourceType>
+    <url rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://example.org/disaster-database</url>
+  </Source>
+  <Source rdf:about="#source_2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <name>Sample Flood Alert Service</name>
+    <sourceType>Alert system</sourceType>
+    <url rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://example.org/flood-alerts</url>
+  </Source>
+  <Source rdf:about="#source_3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <name>Sample National Flood Warning Centre</name>
+    <sourceType>Government agency</sourceType>
+    <url rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://example.org/warning-centre</url>
+  </Source>
+  <Source rdf:about="#source_4">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <name>The Kathmandu Post</name>
+    <sourceType>News media</sourceType>
+    <url rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://kathmandupost.com</url>
+  </Source>
+  <Source rdf:about="#source_5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <name>Sample Situation Report Service</name>
+    <sourceType>Humanitarian report</sourceType>
+    <url rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://example.org/situation-reports</url>
+  </Source>
+  <Source rdf:about="#source_6">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <name>The Daily Star</name>
+    <sourceType>News media</sourceType>
+    <url rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://www.thedailystar.net</url>
+  </Source>
+  <Source rdf:about="#source_7">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <name>The Hindu</name>
+    <sourceType>News media</sourceType>
+    <url rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://www.thehindu.com</url>
+  </Source>
+
+  <!-- CommonConcept (table CommonConcept) -->
+  <CommonConcept rdf:about="#concept_1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <description>A death caused by the flood.</description>
+    <label>Fatality</label>
+  </CommonConcept>
+  <CommonConcept rdf:about="#concept_2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <description>People leaving or being moved from their homes.</description>
+    <label>Displacement</label>
+  </CommonConcept>
+  <CommonConcept rdf:about="#concept_3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <description>Damage to residential buildings.</description>
+    <label>Housing damage</label>
+  </CommonConcept>
+  <CommonConcept rdf:about="#concept_4">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <description>Damage to roads, bridges, power and other infrastructure.</description>
+    <label>Infrastructure damage</label>
+  </CommonConcept>
+  <CommonConcept rdf:about="#concept_5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <description>People affected by the flood in any way.</description>
+    <label>Affected population</label>
+  </CommonConcept>
+
+  <!-- Term (table Term) -->
+  <Term rdf:about="#term_1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <label>deaths</label>
+    <mapsTo rdf:resource="#concept_1"/>
+  </Term>
+  <Term rdf:about="#term_2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <label>fatalities</label>
+    <mapsTo rdf:resource="#concept_1"/>
+  </Term>
+  <Term rdf:about="#term_3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <label>people killed</label>
+    <mapsTo rdf:resource="#concept_1"/>
+  </Term>
+  <Term rdf:about="#term_4">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <label>displaced persons</label>
+    <mapsTo rdf:resource="#concept_2"/>
+  </Term>
+  <Term rdf:about="#term_5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <label>people in relief camps</label>
+    <mapsTo rdf:resource="#concept_2"/>
+  </Term>
+  <Term rdf:about="#term_6">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <label>evacuated</label>
+    <mapsTo rdf:resource="#concept_2"/>
+  </Term>
+  <Term rdf:about="#term_7">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <label>houses damaged</label>
+    <mapsTo rdf:resource="#concept_3"/>
+  </Term>
+  <Term rdf:about="#term_8">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <label>homes destroyed</label>
+    <mapsTo rdf:resource="#concept_3"/>
+  </Term>
+  <Term rdf:about="#term_9">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <label>roads blocked</label>
+    <mapsTo rdf:resource="#concept_4"/>
+  </Term>
+  <Term rdf:about="#term_10">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <label>bridges washed away</label>
+    <mapsTo rdf:resource="#concept_4"/>
+  </Term>
+  <Term rdf:about="#term_11">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <label>hydropower damaged</label>
+    <mapsTo rdf:resource="#concept_4"/>
+  </Term>
+  <Term rdf:about="#term_12">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <label>people affected</label>
+    <mapsTo rdf:resource="#concept_5"/>
+  </Term>
+  <Term rdf:about="#term_13">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <label>missing</label>
+  </Term>
+
+  <!-- AreaFlooding (table Affects) -->
+  <AreaFlooding rdf:about="#area_flooding_1_1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <floodedFrom rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-07-08</floodedFrom>
+    <floodedUntil rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-07-10</floodedUntil>
+    <forArea rdf:resource="#area_1"/>
+    <forEvent rdf:resource="#flood_event_1"/>
+    <severity>Severe</severity>
+  </AreaFlooding>
+  <AreaFlooding rdf:about="#area_flooding_1_2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <floodedFrom rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-07-08</floodedFrom>
+    <floodedUntil rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-07-11</floodedUntil>
+    <forArea rdf:resource="#area_2"/>
+    <forEvent rdf:resource="#flood_event_1"/>
+    <severity>Moderate</severity>
+  </AreaFlooding>
+  <AreaFlooding rdf:about="#area_flooding_1_3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <floodedFrom rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-07-09</floodedFrom>
+    <floodedUntil rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-07-11</floodedUntil>
+    <forArea rdf:resource="#area_3"/>
+    <forEvent rdf:resource="#flood_event_1"/>
+    <severity>Minor</severity>
+  </AreaFlooding>
+  <AreaFlooding rdf:about="#area_flooding_2_4">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <floodedFrom rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-08-21</floodedFrom>
+    <floodedUntil rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-09-05</floodedUntil>
+    <forArea rdf:resource="#area_4"/>
+    <forEvent rdf:resource="#flood_event_2"/>
+    <severity>Severe</severity>
+  </AreaFlooding>
+  <AreaFlooding rdf:about="#area_flooding_2_5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <floodedFrom rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-08-20</floodedFrom>
+    <floodedUntil rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-09-08</floodedUntil>
+    <forArea rdf:resource="#area_5"/>
+    <forEvent rdf:resource="#flood_event_2"/>
+    <severity>Severe</severity>
+  </AreaFlooding>
+  <AreaFlooding rdf:about="#area_flooding_2_6">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <floodedFrom rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-08-22</floodedFrom>
+    <floodedUntil rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-09-10</floodedUntil>
+    <forArea rdf:resource="#area_6"/>
+    <forEvent rdf:resource="#flood_event_2"/>
+    <severity>Moderate</severity>
+  </AreaFlooding>
+  <AreaFlooding rdf:about="#area_flooding_3_7">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <floodedFrom rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-08-14</floodedFrom>
+    <floodedUntil rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-08-22</floodedUntil>
+    <forArea rdf:resource="#area_7"/>
+    <forEvent rdf:resource="#flood_event_3"/>
+    <severity>Severe</severity>
+  </AreaFlooding>
+  <AreaFlooding rdf:about="#area_flooding_3_8">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <floodedFrom rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-08-15</floodedFrom>
+    <floodedUntil rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-08-26</floodedUntil>
+    <forArea rdf:resource="#area_8"/>
+    <forEvent rdf:resource="#flood_event_3"/>
+    <severity>Severe</severity>
+  </AreaFlooding>
+  <AreaFlooding rdf:about="#area_flooding_3_9">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <floodedFrom rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-08-14</floodedFrom>
+    <floodedUntil rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-08-24</floodedUntil>
+    <forArea rdf:resource="#area_9"/>
+    <forEvent rdf:resource="#flood_event_3"/>
+    <severity>Severe</severity>
+  </AreaFlooding>
+  <AreaFlooding rdf:about="#area_flooding_3_10">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <floodedFrom rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-08-09</floodedFrom>
+    <floodedUntil rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-08-20</floodedUntil>
+    <forArea rdf:resource="#area_10"/>
+    <forEvent rdf:resource="#flood_event_3"/>
+    <severity>Moderate</severity>
+  </AreaFlooding>
+
+  <!-- CauseContribution (table Causes) -->
+  <CauseContribution rdf:about="#cause_contribution_1_1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <contribution>Primary</contribution>
+    <forCause rdf:resource="#cause_1"/>
+    <forEvent rdf:resource="#flood_event_1"/>
+  </CauseContribution>
+  <CauseContribution rdf:about="#cause_contribution_1_5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <contribution>Contributing</contribution>
+    <forCause rdf:resource="#cause_5"/>
+    <forEvent rdf:resource="#flood_event_1"/>
+  </CauseContribution>
+  <CauseContribution rdf:about="#cause_contribution_2_2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <contribution>Primary</contribution>
+    <forCause rdf:resource="#cause_2"/>
+    <forEvent rdf:resource="#flood_event_2"/>
+  </CauseContribution>
+  <CauseContribution rdf:about="#cause_contribution_2_3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <contribution>Primary</contribution>
+    <forCause rdf:resource="#cause_3"/>
+    <forEvent rdf:resource="#flood_event_2"/>
+  </CauseContribution>
+  <CauseContribution rdf:about="#cause_contribution_3_2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <contribution>Primary</contribution>
+    <forCause rdf:resource="#cause_2"/>
+    <forEvent rdf:resource="#flood_event_3"/>
+  </CauseContribution>
+  <CauseContribution rdf:about="#cause_contribution_3_4">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <contribution>Contributing</contribution>
+    <forCause rdf:resource="#cause_4"/>
+    <forEvent rdf:resource="#flood_event_3"/>
+  </CauseContribution>
+  <CauseContribution rdf:about="#cause_contribution_3_5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <contribution>Contributing</contribution>
+    <forCause rdf:resource="#cause_5"/>
+    <forEvent rdf:resource="#flood_event_3"/>
+  </CauseContribution>
+
+  <!-- ResponseActivity (table RespondsTo) -->
+  <ResponseActivity rdf:about="#response_activity_1_1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <endDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-07-14</endDate>
+    <forEvent rdf:resource="#flood_event_1"/>
+    <forResponse rdf:resource="#response_1"/>
+    <startDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-07-08</startDate>
+  </ResponseActivity>
+  <ResponseActivity rdf:about="#response_activity_1_6">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <forEvent rdf:resource="#flood_event_1"/>
+    <forResponse rdf:resource="#response_6"/>
+    <startDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-07-12</startDate>
+  </ResponseActivity>
+  <ResponseActivity rdf:about="#response_activity_2_2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <endDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-08-30</endDate>
+    <forEvent rdf:resource="#flood_event_2"/>
+    <forResponse rdf:resource="#response_2"/>
+    <startDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-08-21</startDate>
+  </ResponseActivity>
+  <ResponseActivity rdf:about="#response_activity_2_3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <endDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-09-15</endDate>
+    <forEvent rdf:resource="#flood_event_2"/>
+    <forResponse rdf:resource="#response_3"/>
+    <startDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-08-22</startDate>
+  </ResponseActivity>
+  <ResponseActivity rdf:about="#response_activity_2_4">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <endDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-09-20</endDate>
+    <forEvent rdf:resource="#flood_event_2"/>
+    <forResponse rdf:resource="#response_4"/>
+    <startDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-08-23</startDate>
+  </ResponseActivity>
+  <ResponseActivity rdf:about="#response_activity_2_5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <endDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-09-20</endDate>
+    <forEvent rdf:resource="#flood_event_2"/>
+    <forResponse rdf:resource="#response_5"/>
+    <startDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-08-25</startDate>
+  </ResponseActivity>
+  <ResponseActivity rdf:about="#response_activity_3_1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <endDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-08-21</endDate>
+    <forEvent rdf:resource="#flood_event_3"/>
+    <forResponse rdf:resource="#response_1"/>
+    <startDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-08-15</startDate>
+  </ResponseActivity>
+  <ResponseActivity rdf:about="#response_activity_3_2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <endDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-08-22</endDate>
+    <forEvent rdf:resource="#flood_event_3"/>
+    <forResponse rdf:resource="#response_2"/>
+    <startDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-08-15</startDate>
+  </ResponseActivity>
+  <ResponseActivity rdf:about="#response_activity_3_3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <endDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-09-05</endDate>
+    <forEvent rdf:resource="#flood_event_3"/>
+    <forResponse rdf:resource="#response_3"/>
+    <startDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-08-16</startDate>
+  </ResponseActivity>
+  <ResponseActivity rdf:about="#response_activity_3_5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <endDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-09-10</endDate>
+    <forEvent rdf:resource="#flood_event_3"/>
+    <forResponse rdf:resource="#response_5"/>
+    <startDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-08-17</startDate>
+  </ResponseActivity>
+
+  <!-- Provision (table Provides) -->
+  <Provision rdf:about="#provision_1_1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <assistanceDescription>Helicopter and boat rescue teams.</assistanceDescription>
+    <byProvider rdf:resource="#provider_1"/>
+    <forResponse rdf:resource="#response_1"/>
+    <role>Lead</role>
+  </Provision>
+  <Provision rdf:about="#provision_1_5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <assistanceDescription>Local boats and guides.</assistanceDescription>
+    <byProvider rdf:resource="#provider_5"/>
+    <forResponse rdf:resource="#response_1"/>
+    <role>Support</role>
+  </Provision>
+  <Provision rdf:about="#provision_2_1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <assistanceDescription>Transport for evacuees.</assistanceDescription>
+    <byProvider rdf:resource="#provider_1"/>
+    <forResponse rdf:resource="#response_2"/>
+    <role>Support</role>
+  </Provision>
+  <Provision rdf:about="#provision_2_2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <assistanceDescription>Issued and coordinated evacuation orders.</assistanceDescription>
+    <byProvider rdf:resource="#provider_2"/>
+    <forResponse rdf:resource="#response_2"/>
+    <role>Lead</role>
+  </Provision>
+  <Provision rdf:about="#provision_3_2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <assistanceDescription>Set up and ran shelters.</assistanceDescription>
+    <byProvider rdf:resource="#provider_2"/>
+    <forResponse rdf:resource="#response_3"/>
+    <role>Lead</role>
+  </Provision>
+  <Provision rdf:about="#provision_3_3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <assistanceDescription>Staffed shelters and supplied bedding.</assistanceDescription>
+    <byProvider rdf:resource="#provider_3"/>
+    <forResponse rdf:resource="#response_3"/>
+    <role>Support</role>
+  </Provision>
+  <Provision rdf:about="#provision_4_3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <assistanceDescription>Distributed food packs and water.</assistanceDescription>
+    <byProvider rdf:resource="#provider_3"/>
+    <forResponse rdf:resource="#response_4"/>
+    <role>Lead</role>
+  </Provision>
+  <Provision rdf:about="#provision_4_4">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <assistanceDescription>Funded food and water supplies.</assistanceDescription>
+    <byProvider rdf:resource="#provider_4"/>
+    <forResponse rdf:resource="#response_4"/>
+    <role>Funding</role>
+  </Provision>
+  <Provision rdf:about="#provision_5_4">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <assistanceDescription>Mobile clinics and medicines.</assistanceDescription>
+    <byProvider rdf:resource="#provider_4"/>
+    <forResponse rdf:resource="#response_5"/>
+    <role>Lead</role>
+  </Provision>
+  <Provision rdf:about="#provision_6_2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <assistanceDescription>Temporary bridges and road clearing.</assistanceDescription>
+    <byProvider rdf:resource="#provider_2"/>
+    <forResponse rdf:resource="#response_6"/>
+    <role>Lead</role>
+  </Provision>
+
+  <!-- Report (table Reports) -->
+  <Report rdf:about="#report_1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <aboutImpact rdf:resource="#impact_1"/>
+    <description>Sample: first alert, early estimate.</description>
+    <forArea rdf:resource="#area_1"/>
+    <forEvent rdf:resource="#flood_event_1"/>
+    <fromSource rdf:resource="#source_2"/>
+    <quantity rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3</quantity>
+    <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-07-08</reportDate>
+    <unit>people</unit>
+    <usesTerm rdf:resource="#term_2"/>
+  </Report>
+  <Report rdf:about="#report_2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <aboutImpact rdf:resource="#impact_1"/>
+    <description>Sample: news update.</description>
+    <forArea rdf:resource="#area_1"/>
+    <forEvent rdf:resource="#flood_event_1"/>
+    <fromSource rdf:resource="#source_4"/>
+    <quantity rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">7</quantity>
+    <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-07-09</reportDate>
+    <unit>people</unit>
+    <usesTerm rdf:resource="#term_3"/>
+  </Report>
+  <Report rdf:about="#report_3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <aboutImpact rdf:resource="#impact_1"/>
+    <description>Sample: database entry after the event.</description>
+    <forArea rdf:resource="#area_1"/>
+    <forEvent rdf:resource="#flood_event_1"/>
+    <fromSource rdf:resource="#source_1"/>
+    <quantity rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9</quantity>
+    <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-07-20</reportDate>
+    <unit>people</unit>
+    <usesTerm rdf:resource="#term_1"/>
+  </Report>
+  <Report rdf:about="#report_4">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <aboutImpact rdf:resource="#impact_8"/>
+    <description>Sample: people missing after the flood wave.</description>
+    <forArea rdf:resource="#area_1"/>
+    <forEvent rdf:resource="#flood_event_1"/>
+    <fromSource rdf:resource="#source_4"/>
+    <quantity rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15</quantity>
+    <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-07-09</reportDate>
+    <unit>people</unit>
+    <usesTerm rdf:resource="#term_13"/>
+  </Report>
+  <Report rdf:about="#report_5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <aboutImpact rdf:resource="#impact_6"/>
+    <description>Sample: hydropower plants damaged.</description>
+    <forArea rdf:resource="#area_1"/>
+    <forEvent rdf:resource="#flood_event_1"/>
+    <fromSource rdf:resource="#source_1"/>
+    <quantity rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2</quantity>
+    <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-07-20</reportDate>
+    <unit>plants</unit>
+    <usesTerm rdf:resource="#term_11"/>
+  </Report>
+  <Report rdf:about="#report_6">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <aboutImpact rdf:resource="#impact_5"/>
+    <description>Sample: bridges washed away.</description>
+    <forArea rdf:resource="#area_2"/>
+    <forEvent rdf:resource="#flood_event_1"/>
+    <fromSource rdf:resource="#source_4"/>
+    <quantity rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2</quantity>
+    <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-07-09</reportDate>
+    <unit>bridges</unit>
+    <usesTerm rdf:resource="#term_10"/>
+  </Report>
+  <Report rdf:about="#report_7">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <aboutImpact rdf:resource="#impact_4"/>
+    <description>Sample: highway sections blocked.</description>
+    <forArea rdf:resource="#area_3"/>
+    <forEvent rdf:resource="#flood_event_1"/>
+    <fromSource rdf:resource="#source_2"/>
+    <quantity rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12</quantity>
+    <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-07-10</reportDate>
+    <unit>km</unit>
+    <usesTerm rdf:resource="#term_9"/>
+  </Report>
+  <Report rdf:about="#report_8">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <aboutImpact rdf:resource="#impact_3"/>
+    <description>Sample: houses damaged.</description>
+    <forArea rdf:resource="#area_2"/>
+    <forEvent rdf:resource="#flood_event_1"/>
+    <fromSource rdf:resource="#source_1"/>
+    <quantity rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">40</quantity>
+    <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-07-20</reportDate>
+    <unit>houses</unit>
+    <usesTerm rdf:resource="#term_7"/>
+  </Report>
+  <Report rdf:about="#report_9">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <aboutImpact rdf:resource="#impact_7"/>
+    <description>Sample: warning centre estimate.</description>
+    <forArea rdf:resource="#area_4"/>
+    <forEvent rdf:resource="#flood_event_2"/>
+    <fromSource rdf:resource="#source_3"/>
+    <quantity rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">150000</quantity>
+    <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-08-23</reportDate>
+    <unit>people</unit>
+    <usesTerm rdf:resource="#term_12"/>
+  </Report>
+  <Report rdf:about="#report_10">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <aboutImpact rdf:resource="#impact_2"/>
+    <description>Sample: first situation report.</description>
+    <forArea rdf:resource="#area_4"/>
+    <forEvent rdf:resource="#flood_event_2"/>
+    <fromSource rdf:resource="#source_5"/>
+    <quantity rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">20000</quantity>
+    <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-08-24</reportDate>
+    <unit>people</unit>
+    <usesTerm rdf:resource="#term_4"/>
+  </Report>
+  <Report rdf:about="#report_11">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <aboutImpact rdf:resource="#impact_2"/>
+    <description>Sample: peak shelter occupancy.</description>
+    <forArea rdf:resource="#area_4"/>
+    <forEvent rdf:resource="#flood_event_2"/>
+    <fromSource rdf:resource="#source_5"/>
+    <quantity rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">45000</quantity>
+    <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-08-28</reportDate>
+    <unit>people</unit>
+    <usesTerm rdf:resource="#term_5"/>
+  </Report>
+  <Report rdf:about="#report_12">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <aboutImpact rdf:resource="#impact_2"/>
+    <description>Sample: people starting to return home.</description>
+    <forArea rdf:resource="#area_4"/>
+    <forEvent rdf:resource="#flood_event_2"/>
+    <fromSource rdf:resource="#source_5"/>
+    <quantity rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">30000</quantity>
+    <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-09-03</reportDate>
+    <unit>people</unit>
+    <usesTerm rdf:resource="#term_4"/>
+  </Report>
+  <Report rdf:about="#report_13">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <aboutImpact rdf:resource="#impact_1"/>
+    <description>Sample: news update.</description>
+    <forArea rdf:resource="#area_4"/>
+    <forEvent rdf:resource="#flood_event_2"/>
+    <fromSource rdf:resource="#source_6"/>
+    <quantity rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4</quantity>
+    <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-08-26</reportDate>
+    <unit>people</unit>
+    <usesTerm rdf:resource="#term_3"/>
+  </Report>
+  <Report rdf:about="#report_14">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <aboutImpact rdf:resource="#impact_1"/>
+    <description>Sample: database entry after the event.</description>
+    <forArea rdf:resource="#area_4"/>
+    <forEvent rdf:resource="#flood_event_2"/>
+    <fromSource rdf:resource="#source_1"/>
+    <quantity rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">6</quantity>
+    <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-09-15</reportDate>
+    <unit>people</unit>
+    <usesTerm rdf:resource="#term_1"/>
+  </Report>
+  <Report rdf:about="#report_15">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <aboutImpact rdf:resource="#impact_7"/>
+    <description>Sample: warning centre estimate.</description>
+    <forArea rdf:resource="#area_5"/>
+    <forEvent rdf:resource="#flood_event_2"/>
+    <fromSource rdf:resource="#source_3"/>
+    <quantity rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">200000</quantity>
+    <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-08-23</reportDate>
+    <unit>people</unit>
+    <usesTerm rdf:resource="#term_12"/>
+  </Report>
+  <Report rdf:about="#report_16">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <aboutImpact rdf:resource="#impact_3"/>
+    <description>Sample: homes destroyed.</description>
+    <forArea rdf:resource="#area_5"/>
+    <forEvent rdf:resource="#flood_event_2"/>
+    <fromSource rdf:resource="#source_6"/>
+    <quantity rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1500</quantity>
+    <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-08-27</reportDate>
+    <unit>houses</unit>
+    <usesTerm rdf:resource="#term_8"/>
+  </Report>
+  <Report rdf:about="#report_17">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <aboutImpact rdf:resource="#impact_2"/>
+    <description>Sample: people evacuated.</description>
+    <forArea rdf:resource="#area_6"/>
+    <forEvent rdf:resource="#flood_event_2"/>
+    <fromSource rdf:resource="#source_5"/>
+    <quantity rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10000</quantity>
+    <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-08-25</reportDate>
+    <unit>people</unit>
+    <usesTerm rdf:resource="#term_6"/>
+  </Report>
+  <Report rdf:about="#report_18">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <aboutImpact rdf:resource="#impact_1"/>
+    <description>Sample: deaths in landslides.</description>
+    <forArea rdf:resource="#area_10"/>
+    <forEvent rdf:resource="#flood_event_3"/>
+    <fromSource rdf:resource="#source_7"/>
+    <quantity rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10</quantity>
+    <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-08-10</reportDate>
+    <unit>people</unit>
+    <usesTerm rdf:resource="#term_3"/>
+  </Report>
+  <Report rdf:about="#report_19">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <aboutImpact rdf:resource="#impact_1"/>
+    <description>Sample: alert update.</description>
+    <forArea rdf:resource="#area_10"/>
+    <forEvent rdf:resource="#flood_event_3"/>
+    <fromSource rdf:resource="#source_2"/>
+    <quantity rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">18</quantity>
+    <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-08-17</reportDate>
+    <unit>people</unit>
+    <usesTerm rdf:resource="#term_2"/>
+  </Report>
+  <Report rdf:about="#report_20">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <aboutImpact rdf:resource="#impact_1"/>
+    <description>Sample: database entry after the event.</description>
+    <forArea rdf:resource="#area_10"/>
+    <forEvent rdf:resource="#flood_event_3"/>
+    <fromSource rdf:resource="#source_1"/>
+    <quantity rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">22</quantity>
+    <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-08-30</reportDate>
+    <unit>people</unit>
+    <usesTerm rdf:resource="#term_1"/>
+  </Report>
+  <Report rdf:about="#report_21">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <aboutImpact rdf:resource="#impact_2"/>
+    <description>Sample: relief camp count.</description>
+    <forArea rdf:resource="#area_7"/>
+    <forEvent rdf:resource="#flood_event_3"/>
+    <fromSource rdf:resource="#source_5"/>
+    <quantity rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">80000</quantity>
+    <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-08-17</reportDate>
+    <unit>people</unit>
+    <usesTerm rdf:resource="#term_5"/>
+  </Report>
+  <Report rdf:about="#report_22">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <aboutImpact rdf:resource="#impact_2"/>
+    <description>Sample: peak relief camp count.</description>
+    <forArea rdf:resource="#area_7"/>
+    <forEvent rdf:resource="#flood_event_3"/>
+    <fromSource rdf:resource="#source_5"/>
+    <quantity rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">120000</quantity>
+    <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-08-20</reportDate>
+    <unit>people</unit>
+    <usesTerm rdf:resource="#term_5"/>
+  </Report>
+  <Report rdf:about="#report_23">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <aboutImpact rdf:resource="#impact_2"/>
+    <description>Sample: camps closing as water recedes.</description>
+    <forArea rdf:resource="#area_7"/>
+    <forEvent rdf:resource="#flood_event_3"/>
+    <fromSource rdf:resource="#source_5"/>
+    <quantity rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">40000</quantity>
+    <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-08-25</reportDate>
+    <unit>people</unit>
+    <usesTerm rdf:resource="#term_5"/>
+  </Report>
+  <Report rdf:about="#report_24">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <aboutImpact rdf:resource="#impact_2"/>
+    <description>Sample: people evacuated.</description>
+    <forArea rdf:resource="#area_8"/>
+    <forEvent rdf:resource="#flood_event_3"/>
+    <fromSource rdf:resource="#source_5"/>
+    <quantity rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">60000</quantity>
+    <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-08-18</reportDate>
+    <unit>people</unit>
+    <usesTerm rdf:resource="#term_6"/>
+  </Report>
+  <Report rdf:about="#report_25">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <aboutImpact rdf:resource="#impact_3"/>
+    <description>Sample: houses damaged.</description>
+    <forArea rdf:resource="#area_9"/>
+    <forEvent rdf:resource="#flood_event_3"/>
+    <fromSource rdf:resource="#source_7"/>
+    <quantity rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">800</quantity>
+    <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-08-21</reportDate>
+    <unit>houses</unit>
+    <usesTerm rdf:resource="#term_7"/>
+  </Report>
+  <Report rdf:about="#report_26">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <aboutImpact rdf:resource="#impact_4"/>
+    <description>Sample: roads reported blocked, length not stated.</description>
+    <forArea rdf:resource="#area_8"/>
+    <forEvent rdf:resource="#flood_event_3"/>
+    <fromSource rdf:resource="#source_2"/>
+    <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-08-19</reportDate>
+    <usesTerm rdf:resource="#term_9"/>
+  </Report>
+
+</rdf:RDF>

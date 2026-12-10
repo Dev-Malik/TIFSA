@@ -1,0 +1,16 @@
+{# The list of flood events. Expects `events`. #}
+<div class="table-wrap">
+  <table>
+    <tr><th>Name</th><th>Start</th><th>End</th><th>Locations</th><th class="num">Areas</th><th class="num">Reports</th></tr>
+    {% for e in events %}
+    <tr>
+      <td><a href="{{ url_for('event_detail', event_id=e.Id) }}">{{ e.Name }}</a></td>
+      <td class="nowrap">{{ e.StartDate }}</td>
+      <td class="nowrap">{{ e.EndDate or '' }}</td>
+      <td>{{ e.Locations or '' }}</td>
+      <td class="num">{{ e.AreaCount }}</td>
+      <td class="num">{{ e.ReportCount }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
