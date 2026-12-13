@@ -1,4 +1,4 @@
-# Flood Data: Semantic Web Model (CSC501 Milestone 5, Part II)
+# Flood Data: Semantic Web Model 
 
 > **Requires Python 3.10 or newer.** Check with `python3 --version` (Windows: `python --version`). On Python 3.9 or older the app stops at startup with `TypeError: unsupported operand type(s) for |`.
 
